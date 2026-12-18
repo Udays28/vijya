@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOGS 2027 Subscription Form</title>
+<style>
+:root{--ink:#2b1b2e;--plum:#7a2f6b;--plum2:#5e2152;--cream:#fbf6f2;--line:#e4d6df;--ok:#1d7a4d;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--plum2),var(--plum));color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(18px,4vw,26px);letter-spacing:.5px}
+header p{margin:6px 0 0;opacity:.85;font-size:15px}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin:8px 0 16px}
+.tabs button{flex:1;padding:11px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:15px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:16px;color:var(--plum2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.req::after{content:" *";color:var(--err)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cdbbc7;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--plum);border-color:var(--plum)}
+.invalid{border-color:var(--err)!important}
+.msg{font-size:12px;color:var(--err);min-height:14px;margin-top:3px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.cat{position:relative}
+.cat input{position:absolute;opacity:0}
+.cat span{display:block;border:2px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff}
+.cat span b{display:block;font-size:20px;color:var(--plum2);margin-top:4px}
+.cat input:checked+span{border-color:var(--plum);background:#f6e9f2;box-shadow:0 0 0 2px var(--plum) inset}
+.cat input:focus-visible+span{outline:2px solid var(--plum)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:12px 20px;border-radius:10px;border:1px solid var(--plum);background:var(--plum);color:#fff;font-size:15px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--plum)}
+.btn.danger{background:#fff;color:var(--err);border-color:var(--err)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.toast{padding:12px;border-radius:10px;margin-bottom:12px;background:#e5f5ec;color:var(--ok);display:none}
+.toast.err{background:#fdeceb;color:var(--err)}
+.note{font-size:13px;color:#6d5a6b}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tw{overflow-x:auto}
+.hide{display:none}
+.banner{background:#fff3cd;border:1px solid #e8d48a;padding:10px;border-radius:10px;font-size:13px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bhopal Obstetric &amp; Gynaecological Society</h1>
+  <p>2027 Subscription Form</p>
+</header>
+<main>
+  <section id="view-form">
+    <div id="toast" class="toast" role="status"></div>
+    <form id="f" novalidate>
+      <div class="card">
+        <h2>Member details</h2>
+        <div class="grid">
+          <div class="full"><label class="req" for="name">Member name</label><input id="name" autocomplete="name"><div class="msg" data-for="name"></div></div>
+          <div><label for="dob">DOB</label><input id="dob" type="date"></div>
+          <div><label for="age">Age</label><input id="age" type="number" min="18" max="100" inputmode="numeric"></div>
+          <div class="full"><label for="address">Address</label><textarea id="address" rows="2" autocomplete="street-address"></textarea></div>
+          <div><label class="req" for="mobile">Mob No</label><input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel"><div class="msg" data-for="mobile"></div></div>
+          <div><label for="email">Email Id</label><input id="email" type="email" autocomplete="email"><div class="msg" data-for="email"></div></div>
+          <div><label for="degree">Degree</label><input id="degree" placeholder="e.g. MBBS, MD, DGO, DNB"></div>
+          <div><label for="regno">MCI / MP Reg. No.</label><input id="regno"></div>
+          <div><label for="joinyear">Year of joining BOGS</label><input id="joinyear" type="number" min="1950" max="2027" inputmode="numeric" placeholder="e.g. 2015"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Member category <span class="note">(tick one)</span></h2>
+        <div class="cats" id="cats"></div>
+        <div class="msg" data-for="cat"></div>
+      </div>
+
+      <div class="card">
+        <h2>Payment</h2>
+        <div class="grid">
+          <div><label class="req" for="amount">Amount paid (₹)</label><input id="amount" type="number" min="0" inputmode="numeric"><div class="msg" data-for="amount"></div></div>
+          <div><label class="req" for="mode">Mode of payment</label>
+            <select id="mode"><option value="">Select…</option><option>Cash</option><option>UPI</option><option>Online / Bank transfer</option><option>Cheque</option><option>Card</option></select>
+            <div class="msg" data-for="mode"></div></div>
+          <div id="paydate-wrap"><label for="paydate">Date of online payment</label><input id="paydate" type="date"></div>
+          <div id="ref-wrap"><label for="ref">UPI Ref. / Bank Ref. No.</label><input id="ref"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit" id="submit">Submit</button>
+        <button class="btn sec" type="button" id="clear">Clear form</button>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<script>
+const CATS=[["old-life","Old Life Member",500],["new-life","New Life Member",20000],["old-annual","Old Annual Member",2000],["new-annual","New Annual Member",5000],["associate","Associate Member",2000]];
+const $=id=>document.getElementById(id);
+const FIELDS=["name","dob","age","address","mobile","email","degree","regno","joinyear","amount","mode","paydate","ref"];
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxMZt-9zaOHOrrENtCupe56TDYwpt9HBx4EGwsR2QKkxthj0s57hyIaMCpkAxmNz22Q/exec";
+let editingId=null;
+
+// categories
+$("cats").innerHTML=CATS.map(([v,l,a])=>`<label class="cat"><input type="radio" name="cat" value="${v}" id="cat-${v}"><span>${l}<b>₹${a.toLocaleString("en-IN")}</b></span></label>`).join("");
+const catLabel=v=>(CATS.find(c=>c[0]===v)||[])[1]||"";
+const catFee=v=>(CATS.find(c=>c[0]===v)||[])[2];
+const getCat=()=>(document.querySelector('input[name=cat]:checked')||{}).value||"";
+document.querySelectorAll('input[name=cat]').forEach(r=>r.addEventListener("change",()=>{$("amount").value=catFee(r.value);err("cat","")}));
+
+// age <-> dob
+$("dob").addEventListener("change",()=>{const d=new Date($("dob").value);if(isNaN(d))return;const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;$("age").value=a});
+// payment fields relevance
+function syncMode(){const m=$("mode").value,online=["UPI","Online / Bank transfer","Card"].includes(m);$("paydate-wrap").style.opacity=$("ref-wrap").style.opacity=online?1:.55}
+$("mode").addEventListener("change",syncMode);syncMode();
+
+function err(k,t){const e=document.querySelector(`[data-for="${k}"]`);if(e)e.textContent=t;const i=$(k);if(i)i.classList.toggle("invalid",!!t)}
+function validate(){let ok=true;
+  const chk=(k,bad,t)=>{err(k,bad?t:"");if(bad)ok=false};
+  chk("name",!$("name").value.trim(),"Name is required");
+  chk("mobile",!/^[6-9]\d{9}$/.test($("mobile").value.trim()),"Enter a valid 10-digit mobile number");
+  chk("email",$("email").value&&!/^\S+@\S+\.\S+$/.test($("email").value),"Enter a valid email");
+  chk("amount",!$("amount").value,"Amount is required");
+  chk("mode",!$("mode").value,"Select a mode of payment");
+  if(!getCat()){err("cat","Please select a member category");ok=false}else err("cat","");
+  return ok}
+
+function toast(t,bad){const e=$("toast");e.textContent=t;e.className="toast"+(bad?" err":"");e.style.display="block";scrollTo({top:0,behavior:"smooth"});setTimeout(()=>e.style.display="none",6000)}
+function collect(){const o={};FIELDS.forEach(k=>o[k]=$(k).value.trim());o.category=getCat();o.categoryLabel=catLabel(o.category);return o}
+function fill(o){FIELDS.forEach(k=>$(k).value=o[k]||"");document.querySelectorAll('input[name=cat]').forEach(r=>r.checked=r.value===o.category);syncMode()}
+function clearForm(){fill({});editingId=null;document.querySelectorAll(".msg").forEach(m=>m.textContent="");document.querySelectorAll(".invalid").forEach(i=>i.classList.remove("invalid"))}
+$("clear").addEventListener("click",clearForm);
+
+$("f").addEventListener("submit",async e=>{e.preventDefault();
+  if(!validate()){toast("Please fix the highlighted fields.",true);return}
+  if(!SCRIPT_URL||SCRIPT_URL.startsWith("PASTE")){toast("Form is not connected to Google Sheets yet (SCRIPT_URL missing).",true);return}
+  const data=collect();data.submittedAt=new Date().toISOString();
+  $("submit").disabled=true;
+  try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    toast("Thank you! Your subscription details have been submitted.");clearForm()}
+  catch(x){toast("Could not submit. Check your internet connection and try again.",true)}
+  $("submit").disabled=false});
+</script>
+</body>
+</html>
