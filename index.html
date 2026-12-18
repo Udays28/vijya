@@ -5,16 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOGS 2027 Subscription Form</title>
 <style>
-:root{--ink:#2b1b2e;--plum:#7a2f6b;--plum2:#5e2152;--cream:#fbf6f2;--line:#e4d6df;--ok:#1d7a4d;--err:#b3261e}
+:root{--ink:#2b1b2e;--plum:#7a2f6b;--plum2:#5e2152;--cream:#fbf6f2;--line:#e4d6df;--ok:#1d7a4d;--err:#b3261e;--warn:#8a5a00}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--plum2),var(--plum));color:#fff;padding:28px 16px;text-align:center}
-header h1{margin:0;font-size:clamp(18px,4vw,26px);letter-spacing:.5px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.4}
+header{background:linear-gradient(135deg,var(--plum2),var(--plum));color:#fff;padding:26px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(18px,4vw,26px)}
 header p{margin:6px 0 0;opacity:.85;font-size:15px}
 main{max-width:820px;margin:0 auto;padding:16px}
-.tabs{display:flex;gap:8px;margin:8px 0 16px}
-.tabs button{flex:1;padding:11px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:15px;cursor:pointer;color:var(--ink)}
-.tabs button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 .card h2{margin:0 0 12px;font-size:16px;color:var(--plum2)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -22,30 +19,45 @@ main{max-width:820px;margin:0 auto;padding:16px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
 .req::after{content:" *";color:var(--err)}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cdbbc7;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cdbbc7;border-radius:9px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[readonly]{background:#f3eef1;color:#6d5a6b}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--plum);border-color:var(--plum)}
-.invalid{border-color:var(--err)!important}
+.invalid{border-color:var(--err)!important;background:#fff8f7}
 .msg{font-size:12px;color:var(--err);min-height:14px;margin-top:3px}
+.hint{font-size:12px;color:#6d5a6b;margin-top:3px}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.cat{position:relative}
-.cat input{position:absolute;opacity:0}
-.cat span{display:block;border:2px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff}
+.cat{position:relative;margin:0}
+.cat input{position:absolute;opacity:0;width:1px;height:1px}
+.cat span{display:block;border:2px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;font-weight:600}
 .cat span b{display:block;font-size:20px;color:var(--plum2);margin-top:4px}
 .cat input:checked+span{border-color:var(--plum);background:#f6e9f2;box-shadow:0 0 0 2px var(--plum) inset}
-.cat input:focus-visible+span{outline:2px solid var(--plum)}
+.cat input:focus-visible+span{outline:3px solid #b98ab0}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{padding:12px 20px;border-radius:10px;border:1px solid var(--plum);background:var(--plum);color:#fff;font-size:15px;cursor:pointer}
+.btn{padding:13px 22px;border-radius:10px;border:1px solid var(--plum);background:var(--plum);color:#fff;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn.sec{background:#fff;color:var(--plum)}
-.btn.danger{background:#fff;color:var(--err);border-color:var(--err)}
-.btn.sm{padding:6px 12px;font-size:13px}
-.toast{padding:12px;border-radius:10px;margin-bottom:12px;background:#e5f5ec;color:var(--ok);display:none}
-.toast.err{background:#fdeceb;color:var(--err)}
-.note{font-size:13px;color:#6d5a6b}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-.tw{overflow-x:auto}
-.hide{display:none}
-.banner{background:#fff3cd;border:1px solid #e8d48a;padding:10px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.banner{padding:12px;border-radius:10px;margin-bottom:14px;font-size:14px}
+.banner.err{background:#fdeceb;color:var(--err);border:1px solid #f1b8b4}
+.banner.info{background:#fff3cd;border:1px solid #e8d48a}
+.banner ul{margin:6px 0 0;padding-left:20px}
+.upi{background:#f6e9f2;border-radius:10px;padding:10px;font-size:14px;margin-bottom:12px}
+.hide{display:none!important}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.modal{position:fixed;inset:0;background:rgba(43,27,46,.55);display:flex;align-items:flex-end;justify-content:center;z-index:10;padding:0}
+@media(min-width:700px){.modal{align-items:center;padding:20px}}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px}
+@media(min-width:700px){.sheet{border-radius:16px}}
+.sheet h2{margin:0 0 10px;color:var(--plum2)}
+dl{display:grid;grid-template-columns:140px 1fr;gap:6px 10px;font-size:14px;margin:10px 0}
+dt{color:#6d5a6b}dd{margin:0;font-weight:600;word-break:break-word}
+.warnbox{background:#fff3cd;border:1px solid #e8d48a;color:var(--warn);padding:10px;border-radius:10px;font-size:13px;margin:10px 0}
+.warnbox ul{margin:4px 0 0;padding-left:18px}
+.done{text-align:center;padding:10px 0}
+.done .tick{width:64px;height:64px;border-radius:50%;background:#e5f5ec;color:var(--ok);font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.refid{display:inline-block;font:700 22px ui-monospace,Menlo,monospace;background:#f6e9f2;border-radius:10px;padding:8px 16px;margin:8px 0;letter-spacing:1px}
+@media print{header,.no-print,#formview{display:none!important}body{background:#fff}.card{border:0}}
 </style>
 </head>
 <body>
@@ -54,97 +66,206 @@ th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-a
   <p>2027 Subscription Form</p>
 </header>
 <main>
-  <section id="view-form">
-    <div id="toast" class="toast" role="status"></div>
-    <form id="f" novalidate>
-      <div class="card">
-        <h2>Member details</h2>
-        <div class="grid">
-          <div class="full"><label class="req" for="name">Member name</label><input id="name" autocomplete="name"><div class="msg" data-for="name"></div></div>
-          <div><label for="dob">DOB</label><input id="dob" type="date"></div>
-          <div><label for="age">Age</label><input id="age" type="number" min="18" max="100" inputmode="numeric"></div>
-          <div class="full"><label for="address">Address</label><textarea id="address" rows="2" autocomplete="street-address"></textarea></div>
-          <div><label class="req" for="mobile">Mob No</label><input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel"><div class="msg" data-for="mobile"></div></div>
-          <div><label for="email">Email Id</label><input id="email" type="email" autocomplete="email"><div class="msg" data-for="email"></div></div>
-          <div><label for="degree">Degree</label><input id="degree" placeholder="e.g. MBBS, MD, DGO, DNB"></div>
-          <div><label for="regno">MCI / MP Reg. No.</label><input id="regno"></div>
-          <div><label for="joinyear">Year of joining BOGS</label><input id="joinyear" type="number" min="1950" max="2027" inputmode="numeric" placeholder="e.g. 2015"></div>
-        </div>
-      </div>
 
-      <div class="card">
-        <h2>Member category <span class="note">(tick one)</span></h2>
-        <div class="cats" id="cats"></div>
-        <div class="msg" data-for="cat"></div>
-      </div>
+<section id="formview">
+  <div id="draftbar" class="banner info hide">You have an unsaved draft on this device.
+    <div class="actions" style="margin-top:8px"><button type="button" class="btn sec" id="draft-restore" style="padding:7px 14px;font-size:14px">Restore draft</button><button type="button" class="btn sec" id="draft-discard" style="padding:7px 14px;font-size:14px">Discard</button></div></div>
+  <div id="errbox" class="banner err hide" role="alert" tabindex="-1"></div>
 
-      <div class="card">
-        <h2>Payment</h2>
-        <div class="grid">
-          <div><label class="req" for="amount">Amount paid (₹)</label><input id="amount" type="number" min="0" inputmode="numeric"><div class="msg" data-for="amount"></div></div>
-          <div><label class="req" for="mode">Mode of payment</label>
-            <select id="mode"><option value="">Select…</option><option>Cash</option><option>UPI</option><option>Online / Bank transfer</option><option>Cheque</option><option>Card</option></select>
-            <div class="msg" data-for="mode"></div></div>
-          <div id="paydate-wrap"><label for="paydate">Date of online payment</label><input id="paydate" type="date"></div>
-          <div id="ref-wrap"><label for="ref">UPI Ref. / Bank Ref. No.</label><input id="ref"></div>
-        </div>
+  <form id="f" novalidate autocomplete="on">
+    <div class="card">
+      <h2>Member details</h2>
+      <div class="grid">
+        <div class="full"><label class="req" for="name">Member name</label><input id="name" autocomplete="name" placeholder="e.g. Dr. Shraddha Verma"><div class="msg" data-for="name"></div></div>
+        <div><label for="dob">DOB</label><input id="dob" type="date"><div class="msg" data-for="dob"></div></div>
+        <div><label class="req" for="age">Age</label><input id="age" type="number" min="21" max="100" inputmode="numeric"><div class="hint" id="agehint">Filled automatically when DOB is entered</div><div class="msg" data-for="age"></div></div>
+        <div class="full"><label class="req" for="address">Address</label><textarea id="address" rows="2" autocomplete="street-address" placeholder="House / clinic, area, city, PIN"></textarea><div class="msg" data-for="address"></div></div>
+        <div><label class="req" for="mobile">Mob No</label><input id="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile"><div class="msg" data-for="mobile"></div></div>
+        <div><label class="req" for="email">Email Id</label><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"><div class="msg" data-for="email"></div></div>
+        <div><label class="req" for="degree">Degree</label><input id="degree" list="degrees" placeholder="e.g. MBBS, MD (OBG)"><datalist id="degrees"><option value="MBBS"><option value="MBBS, MD (OBG)"><option value="MBBS, MS (OBG)"><option value="MBBS, DGO"><option value="MBBS, DNB (OBG)"><option value="MBBS, MD, DNB"><option value="MBBS, MRCOG"><option value="MBBS, FICOG"></datalist><div class="msg" data-for="degree"></div></div>
+        <div><label class="req" for="regno">MCI / MP Reg. No.</label><input id="regno" autocapitalize="characters"><div class="msg" data-for="regno"></div></div>
+        <div><label class="req" for="joinyear">Year of joining BOGS</label><input id="joinyear" type="number" inputmode="numeric" placeholder="e.g. 2015"><div class="hint" id="joinhint"></div><div class="msg" data-for="joinyear"></div></div>
       </div>
+    </div>
 
-      <div class="actions">
-        <button class="btn" type="submit" id="submit">Submit</button>
-        <button class="btn sec" type="button" id="clear">Clear form</button>
+    <div class="card">
+      <h2>Member category <span style="font-weight:400;color:#6d5a6b">(tick one)</span></h2>
+      <div class="cats" id="cats"></div>
+      <div class="msg" data-for="cat"></div>
+    </div>
+
+    <div class="card">
+      <h2>Payment</h2>
+      <div id="upibox" class="upi hide">Pay to UPI ID: <b id="upiid"></b> <button type="button" class="btn sec" id="upicopy" style="padding:4px 10px;font-size:13px">Copy</button></div>
+      <div class="grid">
+        <div><label class="req" for="amount">Amount paid (₹)</label><input id="amount" type="number" min="1" inputmode="numeric"><div class="hint" id="amounthint">Filled from the category you tick</div><div class="msg" data-for="amount"></div></div>
+        <div><label class="req" for="mode">Mode of payment</label>
+          <select id="mode"><option value="">Select…</option><option>Cash</option><option>UPI</option><option>Online / Bank transfer</option><option>Cheque</option><option>Card</option></select>
+          <div class="msg" data-for="mode"></div></div>
+        <div id="paydate-wrap"><label class="req" for="paydate" id="paydate-l">Date of online payment</label><input id="paydate" type="date"><div class="msg" data-for="paydate"></div></div>
+        <div id="ref-wrap"><label class="req" for="ref" id="ref-l">UPI Ref. / Bank Ref. No.</label><input id="ref" autocapitalize="characters"><div class="msg" data-for="ref"></div></div>
+        <div class="full"><label for="remarks">Remarks <span style="font-weight:400;color:#6d5a6b">(optional)</span></label><textarea id="remarks" rows="2" placeholder="e.g. paying for 2 years, partial payment, paid by spouse…"></textarea></div>
       </div>
-    </form>
-  </section>
+    </div>
 
+    <div class="hp" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="card">
+      <label class="check"><input type="checkbox" id="consent"><span>I confirm that the details above are correct and that the payment has been made as stated.</span></label>
+      <div class="msg" data-for="consent"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit" id="submit">Review &amp; submit</button>
+      <button class="btn sec" type="button" id="clear">Clear form</button>
+    </div>
+  </form>
+</section>
+
+<section id="success" class="card done hide" aria-live="polite">
+  <div class="tick">✓</div>
+  <h2 style="margin:0">Submitted. Thank you!</h2>
+  <p>Please keep your reference ID:</p>
+  <div class="refid" id="s-ref"></div>
+  <dl id="s-dl" style="text-align:left;max-width:420px;margin:12px auto"></dl>
+  <p class="hint">Your payment will be verified by the society. Take a screenshot or print this page as your acknowledgement.</p>
+  <div class="actions no-print" style="justify-content:center"><button class="btn" type="button" id="print">Print / Save as PDF</button><button class="btn sec" type="button" id="another">Submit another response</button></div>
+</section>
 </main>
 
+<div id="modal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet">
+    <h2 id="m-title">Please review your details</h2>
+    <div id="m-warn"></div>
+    <dl id="m-dl"></dl>
+    <div class="actions"><button class="btn" id="m-ok" type="button">Confirm &amp; submit</button><button class="btn sec" id="m-back" type="button">Go back &amp; edit</button></div>
+    <div id="m-err" class="msg" style="margin-top:8px"></div>
+  </div>
+</div>
+
 <script>
+// ---- Configuration -------------------------------------------------------
+const CONFIG={
+  SCRIPT_URL:"https://script.google.com/macros/s/AKfycbxy0miNUkIL9vOz0ojg4Ok7iV4akS_etVAN3xR0N08M6ByG_McSuH043ugxoZv89fKU/exec",
+  UPI_ID:"",            // optional: society UPI ID, shown in the Payment section
+  YEAR:2027
+};
 const CATS=[["old-life","Old Life Member",500],["new-life","New Life Member",20000],["old-annual","Old Annual Member",2000],["new-annual","New Annual Member",5000],["associate","Associate Member",2000]];
+const FIELDS=["name","dob","age","address","mobile","email","degree","regno","joinyear","amount","mode","paydate","ref","remarks"];
 const $=id=>document.getElementById(id);
-const FIELDS=["name","dob","age","address","mobile","email","degree","regno","joinyear","amount","mode","paydate","ref"];
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxMZt-9zaOHOrrENtCupe56TDYwpt9HBx4EGwsR2QKkxthj0s57hyIaMCpkAxmNz22Q/exec";
-let editingId=null;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const catOf=v=>CATS.find(c=>c[0]===v);
+const getCat=()=>(document.querySelector("input[name=cat]:checked")||{}).value||"";
+let pending=null,sending=false;
 
-// categories
-$("cats").innerHTML=CATS.map(([v,l,a])=>`<label class="cat"><input type="radio" name="cat" value="${v}" id="cat-${v}"><span>${l}<b>₹${a.toLocaleString("en-IN")}</b></span></label>`).join("");
-const catLabel=v=>(CATS.find(c=>c[0]===v)||[])[1]||"";
-const catFee=v=>(CATS.find(c=>c[0]===v)||[])[2];
-const getCat=()=>(document.querySelector('input[name=cat]:checked')||{}).value||"";
-document.querySelectorAll('input[name=cat]').forEach(r=>r.addEventListener("change",()=>{$("amount").value=catFee(r.value);err("cat","")}));
+$("cats").innerHTML=CATS.map(([v,l,a])=>`<label class="cat"><input type="radio" name="cat" value="${v}" id="cat-${v}"><span>${l}<b>${inr(a)}</b></span></label>`).join("");
+$("dob").max=today();$("paydate").max=today();
+if(CONFIG.UPI_ID){$("upibox").classList.remove("hide");$("upiid").textContent=CONFIG.UPI_ID;$("upicopy").onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.UPI_ID);$("upicopy").textContent="Copied"}catch{$("upicopy").textContent="Select & copy"}setTimeout(()=>$("upicopy").textContent="Copy",2000)}}
 
-// age <-> dob
-$("dob").addEventListener("change",()=>{const d=new Date($("dob").value);if(isNaN(d))return;const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;$("age").value=a});
-// payment fields relevance
-function syncMode(){const m=$("mode").value,online=["UPI","Online / Bank transfer","Card"].includes(m);$("paydate-wrap").style.opacity=$("ref-wrap").style.opacity=online?1:.55}
+// ---- Live helpers --------------------------------------------------------
+function ageFrom(v){const d=new Date(v);if(isNaN(d))return null;const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
+function syncAge(){const a=ageFrom($("dob").value);if(a!==null&&a>=0){$("age").value=a;$("age").readOnly=true;$("agehint").textContent="Calculated from DOB"}else{$("age").readOnly=false;$("agehint").textContent="Filled automatically when DOB is entered"}}
+$("dob").addEventListener("input",syncAge);
+function syncCat(){const c=catOf(getCat());if(!c)return;
+  const isNew=c[0].startsWith("new"),isOld=c[0].startsWith("old");
+  $("joinhint").textContent=isNew?`New member: usually ${CONFIG.YEAR}`:isOld?"Old member: year you first joined BOGS":"";
+  if(isNew&&!$("joinyear").value)$("joinyear").value=CONFIG.YEAR;
+  $("amount").value=c[2];$("amounthint").textContent="Fee for "+c[1]+" is "+inr(c[2])+". Change only if paying a different amount."}
+document.querySelectorAll("input[name=cat]").forEach(r=>r.addEventListener("change",()=>{syncCat();setErr("cat","")}));
+function syncMode(){const m=$("mode").value,cash=m==="Cash"||m==="";
+  $("paydate-wrap").classList.toggle("hide",m==="Cash");$("ref-wrap").classList.toggle("hide",m==="Cash");
+  $("paydate-l").textContent=m==="Cheque"?"Cheque date":"Date of online payment";
+  $("ref-l").textContent=m==="Cheque"?"Cheque number":m==="Card"?"Card transaction / approval no.":"UPI Ref. / Bank Ref. No."}
 $("mode").addEventListener("change",syncMode);syncMode();
 
-function err(k,t){const e=document.querySelector(`[data-for="${k}"]`);if(e)e.textContent=t;const i=$(k);if(i)i.classList.toggle("invalid",!!t)}
-function validate(){let ok=true;
-  const chk=(k,bad,t)=>{err(k,bad?t:"");if(bad)ok=false};
-  chk("name",!$("name").value.trim(),"Name is required");
-  chk("mobile",!/^[6-9]\d{9}$/.test($("mobile").value.trim()),"Enter a valid 10-digit mobile number");
-  chk("email",$("email").value&&!/^\S+@\S+\.\S+$/.test($("email").value),"Enter a valid email");
-  chk("amount",!$("amount").value,"Amount is required");
-  chk("mode",!$("mode").value,"Select a mode of payment");
-  if(!getCat()){err("cat","Please select a member category");ok=false}else err("cat","");
-  return ok}
+// ---- Normalise + validate -----------------------------------------------
+function normMobile(v){let d=String(v).replace(/\D/g,"");if(d.length>10&&d.startsWith("91"))d=d.slice(2);if(d.length===11&&d.startsWith("0"))d=d.slice(1);return d}
+function collect(){const o={};FIELDS.forEach(k=>o[k]=$(k).value.trim());
+  o.name=o.name.replace(/\s+/g," ");o.mobile=normMobile(o.mobile);o.email=o.email.toLowerCase();o.regno=o.regno.toUpperCase();o.ref=o.ref.toUpperCase().replace(/\s+/g,"");
+  o.degree=o.degree.replace(/\s+/g," ");o.category=getCat();o.categoryLabel=(catOf(o.category)||[])[1]||"";
+  if($("mode").value==="Cash"){o.paydate="";o.ref=""}return o}
+function setErr(k,t){const e=document.querySelector(`[data-for="${k}"]`);if(e)e.textContent=t||"";const i=$(k);if(i)i.classList.toggle("invalid",!!t)}
+function validate(o){const E=[];const add=(k,m)=>E.push([k,m]);
+  if(!/^[\p{L}\p{M}][\p{L}\p{M} .'\-]{2,}$/u.test(o.name))add("name","Enter the full name (letters only, at least 3 characters)");
+  if(o.dob){const a=ageFrom(o.dob);if(a===null||a<0)add("dob","Enter a valid date of birth");else if(a<21||a>100)add("dob","Age from this DOB is "+a+". Please check the date")}
+  const age=Number(o.age);if(!o.age||!Number.isInteger(age)||age<21||age>100)add("age","Enter a valid age (21 to 100)");
+  if(o.address.length<8)add("address","Enter the full address (at least 8 characters)");
+  if(!/^[6-9]\d{9}$/.test(o.mobile))add("mobile","Enter a valid 10-digit Indian mobile number (starts with 6–9)");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email))add("email","Enter a valid email address");
+  if(o.degree.length<2)add("degree","Enter your degree");
+  if(!/^[A-Z0-9\-\/ .]{3,25}$/.test(o.regno))add("regno","Enter your registration number (3–25 letters/digits)");
+  const y=Number(o.joinyear);if(!Number.isInteger(y)||y<1950||y>CONFIG.YEAR)add("joinyear","Enter a year between 1950 and "+CONFIG.YEAR);
+  else if(o.dob&&y<Number(o.dob.slice(0,4))+21)add("joinyear","Joining year is too early for this DOB");
+  if(!o.category)add("cat","Please select a member category");
+  else if(o.category.startsWith("old")&&y>=CONFIG.YEAR)add("joinyear","An old member must have joined before "+CONFIG.YEAR+". Check the category or the year");
+  const amt=Number(o.amount);if(!Number.isInteger(amt)||amt<1||amt>500000)add("amount","Enter the amount in whole rupees");
+  if(!o.mode)add("mode","Select a mode of payment");
+  else if(o.mode!=="Cash"){
+    if(!o.paydate)add("paydate","Enter the payment date");else if(o.paydate>today())add("paydate","The date cannot be in the future");
+    if(!/^[A-Z0-9\-\/]{6,30}$/.test(o.ref))add("ref",o.mode==="Cheque"?"Enter the cheque number":"Enter the reference number (6–30 letters/digits)")}
+  if(!$("consent").checked)add("consent","Please tick to confirm the details");
+  return E}
+function warnings(o){const W=[],c=catOf(o.category);
+  if(c&&Number(o.amount)!==c[2])W.push(`Amount ${inr(o.amount)} is different from the ${c[1]} fee of ${inr(c[2])}.`+(o.remarks?"":" Add a remark if this is intentional."));
+  if(c&&c[0].startsWith("new")&&Number(o.joinyear)<CONFIG.YEAR)W.push(`You ticked a New member category but joining year is ${o.joinyear}.`);
+  if(o.mode==="UPI"&&o.ref&&!/^\d{12}$/.test(o.ref))W.push("A UPI reference (UTR) is normally 12 digits. Please re-check it.");
+  if(o.mode==="Cheque"&&o.ref&&!/^\d{6}$/.test(o.ref))W.push("A cheque number is normally 6 digits. Please re-check it.");
+  const prev=(store.get("bogs_done")||[]).find(p=>p.mobile===o.mobile);
+  if(prev)W.push(`This mobile number was already used to submit on this device (${new Date(prev.t).toLocaleDateString("en-IN")}, ID ${prev.id}). Submit again only if it is a different payment.`);
+  return W}
 
-function toast(t,bad){const e=$("toast");e.textContent=t;e.className="toast"+(bad?" err":"");e.style.display="block";scrollTo({top:0,behavior:"smooth"});setTimeout(()=>e.style.display="none",6000)}
-function collect(){const o={};FIELDS.forEach(k=>o[k]=$(k).value.trim());o.category=getCat();o.categoryLabel=catLabel(o.category);return o}
-function fill(o){FIELDS.forEach(k=>$(k).value=o[k]||"");document.querySelectorAll('input[name=cat]').forEach(r=>r.checked=r.value===o.category);syncMode()}
-function clearForm(){fill({});editingId=null;document.querySelectorAll(".msg").forEach(m=>m.textContent="");document.querySelectorAll(".invalid").forEach(i=>i.classList.remove("invalid"))}
-$("clear").addEventListener("click",clearForm);
+// ---- Submit flow ----------------------------------------------------------
+$("f").addEventListener("submit",e=>{e.preventDefault();if(sending)return;
+  document.querySelectorAll(".msg").forEach(m=>m.textContent="");document.querySelectorAll(".invalid").forEach(i=>i.classList.remove("invalid"));
+  const o=collect(),E=validate(o),box=$("errbox");
+  if(E.length){E.forEach(([k,m])=>setErr(k,m));box.innerHTML="Please fix "+E.length+" item"+(E.length>1?"s":"")+" below:<ul>"+E.map(([k,m])=>`<li>${esc(m)}</li>`).join("")+"</ul>";box.classList.remove("hide");
+    const first=$(E[0][0])||document.querySelector(".cats");(first.scrollIntoView?first:box).scrollIntoView({behavior:"smooth",block:"center"});if(first.focus)first.focus({preventScroll:true});return}
+  box.classList.add("hide");
+  // write normalised values back so the member sees what will be saved
+  ["name","mobile","email","regno","ref","degree"].forEach(k=>$(k).value=o[k]);
+  pending=o;openReview(o)});
 
-$("f").addEventListener("submit",async e=>{e.preventDefault();
-  if(!validate()){toast("Please fix the highlighted fields.",true);return}
-  if(!SCRIPT_URL||SCRIPT_URL.startsWith("PASTE")){toast("Form is not connected to Google Sheets yet (SCRIPT_URL missing).",true);return}
-  const data=collect();data.submittedAt=new Date().toISOString();
-  $("submit").disabled=true;
-  try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
-    toast("Thank you! Your subscription details have been submitted.");clearForm()}
-  catch(x){toast("Could not submit. Check your internet connection and try again.",true)}
-  $("submit").disabled=false});
+function rows(o){return[["Name",o.name],["DOB / Age",(o.dob?o.dob.split("-").reverse().join("/")+" / ":"")+o.age+" yrs"],["Address",o.address],["Mobile",o.mobile],["Email",o.email],["Degree",o.degree],["Reg. No.",o.regno],["Joined BOGS",o.joinyear],["Category",o.categoryLabel],["Amount",inr(o.amount)],["Payment",o.mode+(o.mode!=="Cash"?" · "+o.paydate.split("-").reverse().join("/")+" · "+o.ref:"")]].concat(o.remarks?[["Remarks",o.remarks]]:[])}
+const dl=r=>r.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
+function openReview(o){const W=warnings(o);
+  $("m-warn").innerHTML=W.length?`<div class="warnbox"><b>Please double-check:</b><ul>${W.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:"";
+  $("m-dl").innerHTML=dl(rows(o));$("m-err").textContent="";$("m-ok").disabled=false;$("m-ok").textContent="Confirm & submit";
+  $("modal").classList.remove("hide");$("m-ok").focus()}
+$("m-back").onclick=()=>$("modal").classList.add("hide");
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!sending)$("modal").classList.add("hide")});
+const newId=()=>"BOGS27-"+Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("");
+
+$("m-ok").onclick=async()=>{if(sending||!pending)return;sending=true;
+  const o=Object.assign({},pending,{refId:pending.refId||newId(),submittedAt:new Date().toISOString(),website:$("website").value});pending.refId=o.refId;
+  $("m-ok").disabled=true;$("m-ok").textContent="Submitting…";$("m-err").textContent="";
+  try{
+    if(!o.website){
+      if(!CONFIG.SCRIPT_URL)throw new Error("not configured");
+      const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+      await fetch(CONFIG.SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o),signal:ctl.signal});clearTimeout(tm)}
+    const done=store.get("bogs_done")||[];done.push({mobile:o.mobile,id:o.refId,t:Date.now()});store.set("bogs_done",done.slice(-20));store.del("bogs_draft");
+    $("modal").classList.add("hide");showSuccess(o)}
+  catch(x){$("m-err").textContent="Could not submit. Check your internet connection and try again. Your details are kept.";$("m-ok").disabled=false;$("m-ok").textContent="Try again"}
+  sending=false};
+
+function showSuccess(o){$("s-ref").textContent=o.refId;$("s-dl").innerHTML=dl(rows(o).slice(0,1).concat([["Mobile",o.mobile],["Category",o.categoryLabel],["Amount",inr(o.amount)],["Payment",o.mode],["Submitted",new Date(o.submittedAt).toLocaleString("en-IN")]]));
+  $("formview").classList.add("hide");$("success").classList.remove("hide");scrollTo(0,0)}
+$("print").onclick=()=>{try{print()}catch{}};
+$("another").onclick=()=>{clearForm();$("success").classList.add("hide");$("formview").classList.remove("hide");pending=null;scrollTo(0,0)};
+
+function fill(o){FIELDS.forEach(k=>$(k).value=o[k]||"");document.querySelectorAll("input[name=cat]").forEach(r=>r.checked=r.value===o.category);syncAge();syncMode()}
+function clearForm(){fill({});$("consent").checked=false;$("errbox").classList.add("hide");document.querySelectorAll(".msg").forEach(m=>m.textContent="");document.querySelectorAll(".invalid").forEach(i=>i.classList.remove("invalid"));$("joinhint").textContent="";$("amounthint").textContent="Filled from the category you tick"}
+$("clear").onclick=()=>{if($("clear").dataset.sure!=="1"){$("clear").dataset.sure="1";$("clear").textContent="Tap again to clear";setTimeout(()=>{$("clear").dataset.sure="";$("clear").textContent="Clear form"},3000);return}$("clear").dataset.sure="";$("clear").textContent="Clear form";clearForm();store.del("bogs_draft")};
+
+// ---- Draft autosave -------------------------------------------------------
+let dt;$("f").addEventListener("input",()=>{clearTimeout(dt);dt=setTimeout(()=>{const o={};FIELDS.forEach(k=>o[k]=$(k).value);o.category=getCat();if(Object.values(o).some(Boolean))store.set("bogs_draft",o)},600)});
+const draft=store.get("bogs_draft");
+if(draft&&draft.name!==undefined&&Object.values(draft).some(Boolean)){$("draftbar").classList.remove("hide");
+  $("draft-restore").onclick=()=>{fill(draft);$("draftbar").classList.add("hide")};
+  $("draft-discard").onclick=()=>{store.del("bogs_draft");$("draftbar").classList.add("hide")}}
 </script>
 </body>
 </html>
